@@ -1,0 +1,32 @@
+name: ai_tutor_mock
+description: AI-powered learning experience with mock responses — no API key required.
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # State management
+  provider: ^6.1.2
+
+  # Persist dark-mode preference locally
+  shared_preferences: ^2.2.3
+
+  # Typography
+  google_fonts: ^6.2.1
+
+  # Loading / typing animations
+  flutter_spinkit: ^5.2.1
+
+  cupertino_icons: ^1.0.6
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
