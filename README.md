@@ -1,120 +1,103 @@
-# 🤖 AI Tutor — Offline Mock Edition
+# 🤖 AI Tutor — Flutter Mobile App
 
-A fully functional AI-powered learning app built with Flutter.  
-**No API key required. Works 100% offline.**
-
----
-
-## ✨ What it does
-
-| Step | Screen | What happens |
-|---|---|---|
-| 1 | Input | User types or picks a topic |
-| 2 | Learning | AI explanation in chat bubbles + typing indicator |
-| 3 | Learning | Quiz questions one by one |
-| 4 | Result | Score badge + per-question feedback |
+A scalable AI-powered learning experience built with Flutter, following clean architecture and offline-first design.
 
 ---
 
-## 🗂 Architecture
+## ✨ Features
 
-```
+* 🎯 Topic-based learning (Fractions, DNA, etc.)
+* 💬 Chat-style AI explanation with typing indicator
+* 📝 Interactive quiz (question-by-question flow)
+* ✅ Instant feedback with evaluation
+* 🏆 Score summary with per-question breakdown
+* 🌙 Dark mode with local persistence
+
+---
+
+## 🔄 User Flow
+
+Input → AI Explanation → Quiz → Answer Submission → Feedback → Result
+
+---
+
+## 🧠 Key Design Decisions
+
+* **Clean Architecture**
+  Separation between UI, state management, and service layer
+
+* **Scalable State Management**
+  Provider used for centralized and efficient state handling
+
+* **Pluggable AI Layer**
+  Mock service designed to be easily replaced with real APIs (OpenAI / Claude)
+
+* **Offline-first Approach**
+  Ensures reliability and smooth UX without external dependencies
+
+* **Optimized Rebuilds**
+  Used selective rebuild strategies to improve performance
+
+---
+
+## 🗂 Project Structure
+
 lib/
-├── main.dart                       # Entry, theme, Provider root
-├── screens/
-│   ├── input_screen.dart           # Topic entry + suggestion chips
-│   ├── learning_screen.dart        # Chat UI, explanation, quiz
-│   └── result_screen.dart          # Score + feedback cards
-├── models/
-│   └── learning_model.dart         # Data classes (no Flutter deps)
-├── services/
-│   └── api_service.dart            # Mock service with simulated delay
-├── providers/
-│   └── learning_provider.dart      # ChangeNotifier — all app state
-└── widgets/
-    └── chat_bubble.dart            # All shared UI components
-```
-
-### Key design decisions
-
-- **Separation of concerns** — screens contain zero business logic
-- **Pluggable API layer** — swap `ApiService` for a real HTTP client without touching UI
-- **Minimal rebuilds** — `context.select` isolates theme vs lesson vs quiz rebuilds
-- **Offline-first** — `shared_preferences` persists dark-mode locally; no network required
+├── screens/        # UI layer (no business logic)
+├── providers/      # State management
+├── services/       # API / data layer
+├── models/         # Pure Dart models
+└── widgets/        # Reusable components
 
 ---
 
-## 🚀 Quick Start
-
-### Requirements
-
-| Tool | Minimum version |
-|---|---|
-| Flutter SDK | 3.0.0 |
-| Dart | 3.0.0 |
-| Android Studio / Xcode | Latest stable |
-
-### Run
+## 🚀 Running the App
 
 ```bash
-# 1. Install dependencies
 flutter pub get
-
-# 2. Run on connected device / emulator
 flutter run
 ```
 
-That's it — no `.env`, no API key, no internet.
+No API key required — fully offline.
 
 ---
 
-## 📚 Supported Topics (built-in)
+## 🔌 Future Improvements
 
-The mock service has rich content for:
-
-`Maths` · `Fractions` · `Science` · `Physics` · `Chemistry` · `Biology`  
-`History` · `Geography` · `Computer Science` · `English` · `Gravity`  
-`Solar System` · `DNA` · `Water Cycle`
-
-Any other topic triggers a **smart fallback** with open-ended questions.
+* Integrate real AI APIs (OpenAI / Claude)
+* Add user progress tracking
+* Personalization engine based on learning patterns
+* Backend integration for scalability
 
 ---
 
-## 🔌 Upgrading to a Real API
-
-1. Open `lib/services/api_service.dart`
-2. Replace `fetchLearningContent` and `fetchFeedback` with real HTTP calls
-3. Add your API key to a `.env` file + `flutter_dotenv` package
-
-The rest of the app is unchanged.
-
----
-
-## 🏗 Building a Release APK
+## 📦 Build APK
 
 ```bash
 flutter build apk --release
-# Output: build/app/outputs/flutter-apk/app-release.apk
 ```
 
 ---
 
-## 📦 Dependencies
+## 🧠 Scalability Consideration
 
-| Package | Purpose |
-|---|---|
-| `provider` | State management |
-| `shared_preferences` | Persist dark-mode preference |
-| `google_fonts` | Inter typeface |
-| `flutter_spinkit` | Typing / loading animations |
+At scale (~5000+ users), key challenges would include:
+
+* API latency and cost
+* Repeated data fetching
+
+Solutions:
+
+* Response caching
+* Rate limiting
+* Serverless backend (e.g., Firebase / AWS Lambda)
 
 ---
 
-## 🛠 Troubleshooting
+## 🛠 Tech Stack
 
-| Problem | Fix |
-|---|---|
-| `flutter pub get` fails | Check internet + Flutter SDK version |
-| Blank screen on launch | Run `flutter clean && flutter pub get` |
-| Font not loading | App falls back to system font — safe to ignore |
-| Android license error | Run `flutter doctor --android-licenses` |
+* Flutter (UI)
+* Provider (state management)
+* SharedPreferences (local storage)
+
+---
